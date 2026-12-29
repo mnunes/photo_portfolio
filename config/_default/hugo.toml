@@ -31,7 +31,7 @@ ignoreFiles = ["_modelo\\.md$"]
     pageRef = "/exposicoes"
     weight = 20
   [[menus.main]]
-    name = "Arquivo"
+    name = "Todas as fotos"
     pageRef = "/arquivo"
     weight = 30
 
