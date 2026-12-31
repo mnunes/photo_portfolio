@@ -1,4 +1,4 @@
-{{- /* Grade de capas. Recebe dict: paginas, classe, numerar (bool), destaque (bool: 1º item em largura total). */ -}}
+{{- /* Grade de capas. Recebe dict: paginas, classe, destaque (bool: 1º item em largura total). */ -}}
 <ul class="grade {{ .classe }}">
   {{- range $i, $p := .paginas }}
   {{- $grande := and $.destaque (eq $i 0) }}
@@ -15,7 +15,6 @@
       {{- end }}
       </span>
       <span class="legenda">
-        {{- if $.numerar }}<span class="num">{{ printf "%02d" (add $i 1) }}</span>{{ end }}
         <span class="titulo">{{ $p.Title }}</span>
         {{- with $p.Params.subtitulo }}<span class="sub">{{ . }}</span>{{ end }}
       </span>

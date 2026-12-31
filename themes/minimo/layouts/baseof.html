@@ -7,13 +7,22 @@
   <title>{{ $title }}</title>
   {{- $desc := or .Description .Params.subtitulo site.Params.description }}
   <meta name="description" content="{{ $desc | plainify }}">
-  <meta name="theme-color" content="#f3efe8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#111111">
+  <script>
+    /* Aplica o tema salvo antes de a página ser desenhada, para não piscar. */
+    try {
+      if (localStorage.getItem('tema') === 'claro') {
+        document.documentElement.dataset.tema = 'claro';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {{- /* Fonte dos títulos: params.tipografia = garamond | inter | instrument | manrope */}}
+  {{- /* Fonte dos títulos: params.tipografia = garamond | schibsted | inter | instrument | manrope */}}
   {{- $fontes := dict
       "garamond"   (dict "url" "EB+Garamond:ital,wght@0,400;0,500;1,400" "pilha" `"EB Garamond", Garamond, "Times New Roman", serif` "sans" false)
+      "schibsted"  (dict "url" "Schibsted+Grotesk:ital,wght@0,400;0,600;1,400" "pilha" `"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif` "sans" true)
       "inter"      (dict "url" "Inter:ital,wght@0,400;0,500;1,400" "pilha" `"Inter", "Helvetica Neue", Arial, sans-serif` "sans" true)
       "instrument" (dict "url" "Instrument+Sans:ital,wght@0,400;0,500;1,400" "pilha" `"Instrument Sans", "Helvetica Neue", Arial, sans-serif` "sans" true)
       "manrope"    (dict "url" "Manrope:wght@400;500" "pilha" `"Manrope", "Helvetica Neue", Arial, sans-serif` "sans" true) }}
@@ -21,7 +30,7 @@
   {{- /* Fonte do texto: params.tipografia_texto = hanken | schibsted | instrument | figtree | manrope | inter */}}
   {{- $textos := dict
       "hanken"     (dict "url" "Hanken+Grotesk:ital,wght@0,400;0,500;1,400" "pilha" `"Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
-      "schibsted"  (dict "url" "Schibsted+Grotesk:ital,wght@0,400;0,500;1,400" "pilha" `"Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
+      "schibsted"  (dict "url" "Schibsted+Grotesk:ital,wght@0,400;0,600;1,400" "pilha" `"Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
       "instrument" (dict "url" "Instrument+Sans:ital,wght@0,400;0,500;1,400" "pilha" `"Instrument Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
       "figtree"    (dict "url" "Figtree:ital,wght@0,400;0,500;1,400" "pilha" `"Figtree", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
       "manrope"    (dict "url" "Manrope:wght@400;500" "pilha" `"Manrope", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
@@ -51,7 +60,7 @@
 </head>
 <body class="{{ .Kind }} {{ .Section }}{{ if $fonte.sans }} titulos-sans{{ end }}">
   <header class="site-header">
-    <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}<span>Fotografia</span></a>
+    <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
     <nav aria-label="Principal">
       <ul>
         {{- $page := . }}
@@ -61,20 +70,42 @@
         {{- if and (eq .PageRef "/arquivo") (in (slice "street" "paisagem") $page.Section) }}{{ $active = true }}{{ end }}
         <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
         {{- end }}
+        <li><button type="button" class="tema" hidden>
+          {{- /* Sol no tema escuro, lua no claro: o ícone mostra o tema para o qual se vai. */}}
+          <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>
+        </button></li>
       </ul>
     </nav>
   </header>
+  <script>
+    (() => {
+      const raiz = document.documentElement;
+      const botao = document.querySelector('.tema');
+      const rotular = () => {
+        const texto = raiz.dataset.tema === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
+        botao.setAttribute('aria-label', texto);
+        botao.title = texto;
+      };
+      botao.addEventListener('click', () => {
+        const claro = raiz.dataset.tema !== 'claro';
+        if (claro) raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
+        document.querySelector('meta[name="theme-color"]').content = claro ? '#ffffff' : '#111111';
+        try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch (e) {}
+        rotular();
+      });
+      rotular();
+      botao.hidden = false;
+    })();
+  </script>
 
   <main>
     {{ block "main" . }}{{ end }}
   </main>
 
   <footer class="site-footer">
-    <a class="assinatura" href="{{ "/" | relURL }}">{{ site.Title }}</a>
-    <span>{{ site.Copyright }} · {{ now.Year }}</span>
-    <span class="links">
-            {{- with site.Params.website }}<a href="{{ . }}">marcusnunes.me</a>{{ end }}
-    </span>
+    <span>{{ site.Copyright }}, {{ now.Year }}</span>
+    {{- with site.Params.website }}<a href="{{ . }}">marcusnunes.me</a>{{ end }}
   </footer>
 </body>
 </html>

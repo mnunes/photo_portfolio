@@ -5,8 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rua — Marcus Nunes</title>
   <meta name="description" content="Resultados de caminhadas em algumas cidades que visitei.">
-  <meta name="theme-color" content="#f3efe8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#111111">
+  <script>
+     
+    try {
+      if (localStorage.getItem('tema') === 'claro') {
+        document.documentElement.dataset.tema = 'claro';
+        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB&#43;Garamond:ital,wght@0,400;0,500;1,400&amp;family=Hanken&#43;Grotesk:ital,wght@0,400;0,500;1,400&amp;display=swap">
@@ -17,26 +25,49 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://fotografia.marcusnunes.me/street/capa_hu_b951ec46fd41d733.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/main.min.7e92ada6387fb685dd5c82a8a8bb9c1798d4e5f0bafe19df17983e937274ab5f.css" integrity="sha256-fpKtpjh/toXdXIKoqLucF5jU5fC6/hnfF5g&#43;k3J0q18=">
+  <link rel="stylesheet" href="/css/main.min.15adbad91af9c04db8e8a20d5c7f66d3918eaf6d85c876c59e2c183dfed9a0f7.css" integrity="sha256-Fa262Rr5wE246KINXH9m05GOr22FyHbFniwYPf7ZoPc=">
   <style>:root { --serif: "EB Garamond", Garamond, "Times New Roman", serif; --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }</style>
 </head>
 <body class="section street">
   <header class="site-header">
-    <a class="site-title" href="/">Marcus Nunes<span>Fotografia</span></a>
+    <a class="site-title" href="/">Marcus Nunes</a>
     <nav aria-label="Principal">
       <ul>
         <li><a href="/">Projetos</a></li>
         <li><a href="/sobre/">Sobre</a></li>
         <li><a href="/exposicoes/">Exposições</a></li>
         <li><a href="/arquivo/" aria-current="page">Todas as fotos</a></li>
+        <li><button type="button" class="tema" hidden>
+          <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>
+        </button></li>
       </ul>
     </nav>
   </header>
+  <script>
+    (() => {
+      const raiz = document.documentElement;
+      const botao = document.querySelector('.tema');
+      const rotular = () => {
+        const texto = raiz.dataset.tema === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
+        botao.setAttribute('aria-label', texto);
+        botao.title = texto;
+      };
+      botao.addEventListener('click', () => {
+        const claro = raiz.dataset.tema !== 'claro';
+        if (claro) raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
+        document.querySelector('meta[name="theme-color"]').content = claro ? '#ffffff' : '#111111';
+        try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch (e) {}
+        rotular();
+      });
+      rotular();
+      botao.hidden = false;
+    })();
+  </script>
 
   <main>
     
 <header class="cabecalho">
-  <p class="rotulo">Arquivo</p>
   <h1>Rua</h1>
   <p class="sub">Resultados de caminhadas em algumas cidades que visitei.</p>
   
@@ -207,10 +238,7 @@
   </main>
 
   <footer class="site-footer">
-    <a class="assinatura" href="/">Marcus Nunes</a>
-    <span>© Marcus Nunes · 2026</span>
-    <span class="links"><a href="https://marcusnunes.me">marcusnunes.me</a>
-    </span>
+    <span>© Marcus Nunes, 2026</span><a href="https://marcusnunes.me">marcusnunes.me</a>
   </footer>
 </body>
 </html>
