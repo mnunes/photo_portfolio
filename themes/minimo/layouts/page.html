@@ -3,11 +3,9 @@
 {{- $exposicao := eq .Section "exposicoes" }}
 {{- $fotos := partial "fotos.html" . }}
 <article class="{{ cond (or $projeto $exposicao) "projeto" "album" }}">
-  <header class="cabecalho dividido">
-    <div>
-      <h1>{{ replaceRE ` \(.*\)$` "" .Title }}</h1>
-      <p class="sub">{{ if not (or $projeto $exposicao) }}{{ .Parent.Title }} · {{ end }}{{ with .Params.subtitulo }}{{ . }} · {{ else }}{{ with findRE `\((.*)\)$` .Title 1 }}{{ index . 0 | strings.TrimPrefix "(" | strings.TrimSuffix ")" }} · {{ end }}{{ end }}{{ len $fotos }} fotografias</p>
-    </div>
+  <header class="cabecalho">
+    {{- $pai := .Parent }}
+    <h1><a href="{{ cond $projeto ("/" | relURL) $pai.RelPermalink }}">{{ cond $projeto "projetos" $pai.Title }}</a> <span>{{ replaceRE ` \(.*\)$` "" .Title }}</span></h1>
     <div class="texto">
       {{ .Content }}
       {{ with .Params.catalogo }}{{ with $.Resources.Get . }}
@@ -17,6 +15,7 @@
       <p class="catalogo"><a href="{{ . }}" target="_blank" rel="noopener">Matéria sobre a exposição ↗</a></p>
       {{ end }}
     </div>
+    <p class="sub">{{ with .Params.subtitulo }}{{ . }} — {{ else }}{{ with findRE `\((.*)\)$` .Title 1 }}{{ index . 0 | strings.TrimPrefix "(" | strings.TrimSuffix ")" }} — {{ end }}{{ end }}{{ len $fotos }} fotografias</p>
   </header>
 
   {{ partial "sequencia.html" . }}
@@ -29,25 +28,15 @@
     {{- range $i, $p := $irmaos }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $pos = $i }}{{ end }}{{ end }}
     {{- $ant := index $irmaos (mod (add $pos (sub $n 1)) $n) }}
     {{- $prox := index $irmaos (mod (add $pos 1) $n) }}
-    <nav class="proximo" aria-label="Navegação entre projetos">
-      <div class="vizinhos">
-        {{- range slice (dict "p" $ant "rotulo" "Projeto anterior" "classe" "anterior") (dict "p" $prox "rotulo" "Próximo projeto" "classe" "seguinte") }}
-        {{- $p := .p }}
-        <a class="{{ .classe }}" aria-label="{{ .rotulo }}: {{ $p.Title }}" href="{{ $p.RelPermalink }}" rel="{{ cond (eq .classe "anterior") "prev" "next" }}">
-          <span class="titulo">{{ if eq .classe "anterior" }}<span aria-hidden="true">←</span> {{ end }}{{ $p.Title }}{{ if eq .classe "seguinte" }} <span aria-hidden="true">→</span>{{ end }}</span>
-          {{- with partial "capa.html" $p }}
-          {{ partial "img.html" (dict "img" . "recorte" "3x2" "larguras" (slice 600 1000 1400) "alt" "" "sizes" "(min-width: 1100px) 500px, (min-width: 700px) 50vw, 100vw") }}
-          {{- end }}
-        </a>
-        {{- end }}
-      </div>
-      <p class="voltar"><a href="{{ "/" | relURL }}">Todos os projetos</a></p>
+    <nav class="proximo entre" aria-label="Navegação entre projetos">
+      <a rel="prev" href="{{ $ant.RelPermalink }}" aria-label="Projeto anterior: {{ $ant.Title }}">« {{ $ant.Title }}</a>
+      <a rel="next" href="{{ $prox.RelPermalink }}" aria-label="Próximo projeto: {{ $prox.Title }}">{{ $prox.Title }} »</a>
     </nav>
   {{- else }}
     <nav class="proximo" aria-label="Voltar">
       <p class="voltar">
       {{- if $exposicao }}<a href="{{ "/exposicoes/" | relURL }}">← Todas as exposições</a>
-      {{- else }}<a href="{{ "/arquivo/" | relURL }}">← Voltar ao arquivo</a>{{ end -}}
+      {{- else }}<a href="{{ "/arquivo/" | relURL }}">← Voltar a todas as fotos</a>{{ end -}}
       </p>
     </nav>
   {{- end }}

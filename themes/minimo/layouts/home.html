@@ -1,6 +1,3 @@
 {{ define "main" }}
-<section class="intro">
-  {{ .Content }}
-</section>
-{{ partial "grade.html" (dict "paginas" (site.GetPage "/projetos").Pages.ByWeight "classe" "projetos" "destaque" true) }}
+{{ partial "indice.html" (dict "paginas" (site.GetPage "/projetos").Pages.ByWeight "texto" .Content) }}
 {{ end }}

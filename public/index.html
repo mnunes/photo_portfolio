@@ -3,21 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marcus Nunes</title>
+  <title>marcus nunes</title>
   <meta name="description" content="Fotografia de Marcus Nunes - paisagem, rua e ensaios em preto e branco.">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#fcfcfd">
   <script>
      
     try {
-      if (localStorage.getItem('tema') === 'claro') {
-        document.documentElement.dataset.tema = 'claro';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
-      }
+      const salvo = localStorage.getItem('tema');
+      if (salvo === 'claro' || salvo === 'escuro') document.documentElement.dataset.tema = salvo;
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB&#43;Garamond:ital,wght@0,400;0,500;1,400&amp;family=Hanken&#43;Grotesk:ital,wght@0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&amp;family=Roboto&#43;Condensed:wght@300&amp;display=swap">
   <link rel="canonical" href="https://fotografia.marcusnunes.me/">
   <meta property="og:title" content="Marcus Nunes">
   <meta property="og:description" content="Fotografia de Marcus Nunes - paisagem, rua e ensaios em preto e branco.">
@@ -25,8 +23,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://fotografia.marcusnunes.me/capa_hu_d54007c983e46377.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/main.min.15adbad91af9c04db8e8a20d5c7f66d3918eaf6d85c876c59e2c183dfed9a0f7.css" integrity="sha256-Fa262Rr5wE246KINXH9m05GOr22FyHbFniwYPf7ZoPc=">
-  <style>:root { --serif: "EB Garamond", Garamond, "Times New Roman", serif; --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }</style>
+  <link rel="stylesheet" href="/css/main.min.277d907f4e7445011c09997d70eb053f9216b57ac98ab0c54511276d3e1eb019.css" integrity="sha256-J32Qf050RQEcCZl9cOsFP5IWtXrJirDFRREnbT4esBk=">
+  <style>:root { --serif: "Spectral", Georgia, "Times New Roman", serif; --sans: "Spectral", Georgia, "Times New Roman", serif; }</style>
 	<meta name="generator" content="Hugo 0.170.1">
 </head>
 <body class="home ">
@@ -49,157 +47,204 @@
     (() => {
       const raiz = document.documentElement;
       const botao = document.querySelector('.tema');
-      const rotular = () => {
-        const texto = raiz.dataset.tema === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
+      const sistema = matchMedia('(prefers-color-scheme: dark)');
+      const doSistema = () => sistema.matches ? 'escuro' : 'claro';
+      const atual = () => raiz.dataset.tema || doSistema();
+      const atualizar = () => {
+        const texto = atual() === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
         botao.setAttribute('aria-label', texto);
         botao.title = texto;
+        document.querySelector('meta[name="theme-color"]').content = atual() === 'claro' ? '#fcfcfd' : '#191b1f';
       };
       botao.addEventListener('click', () => {
-        const claro = raiz.dataset.tema !== 'claro';
-        if (claro) raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
-        document.querySelector('meta[name="theme-color"]').content = claro ? '#ffffff' : '#111111';
-        try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch (e) {}
-        rotular();
+        const novo = atual() === 'claro' ? 'escuro' : 'claro';
+         
+        if (novo === doSistema()) delete raiz.dataset.tema; else raiz.dataset.tema = novo;
+        try {
+          if (raiz.dataset.tema) localStorage.setItem('tema', novo); else localStorage.removeItem('tema');
+        } catch (e) {}
+        atualizar();
       });
-      rotular();
+      sistema.addEventListener('change', atualizar);
+      atualizar();
       botao.hidden = false;
     })();
   </script>
 
   <main>
     
-<section class="intro">
-  <p>Paisagens, ruas e pequenos acontecimentos do cotidiano <em>organizados em projetos.</em></p>
-
-</section>
-<ul class="grade projetos">
-  <li class="destaque">
-    <a href="/projetos/cordilheira/">
-      <span class="moldura"><img src="/paisagem/mendoza/01_hu_87bbd5476883144.webp"
-  srcset="/paisagem/mendoza/01_hu_87bbd5476883144.webp 800w, /paisagem/mendoza/01_hu_ef65c10425b5c009.webp 1400w, /paisagem/mendoza/01_hu_969098aa851e3f98.webp 2200w"
-  sizes="(min-width: 1400px) 1300px, 100vw"
-  width="2200" height="1100"
-  alt="Cordilheira" fetchpriority="high">
-
-      </span>
-      <span class="legenda">
-        <span class="titulo">Cordilheira</span><span class="sub">Mendoza, 2025</span>
-      </span>
-    </a>
-  </li>
-  <li>
-    <a href="/projetos/sicilia/">
-      <span class="moldura"><img src="/paisagem/agrigento/01_hu_ec98b615eba93573.webp"
-  srcset="/paisagem/agrigento/01_hu_ec98b615eba93573.webp 480w, /paisagem/agrigento/01_hu_c59ec332109192c9.webp 800w, /paisagem/agrigento/01_hu_cca2f497170ae062.webp 1200w"
-  sizes="(min-width: 700px) 50vw, 100vw"
+<div class="indice">
+  <div class="amostra">
+    <div class="quadro" aria-hidden="true">
+      <span data-projeto="/projetos/cordilheira/" class="ativa"><img src="/paisagem/mendoza/01_hu_b82b22b0ae89af41.webp"
+  srcset="/paisagem/mendoza/01_hu_b82b22b0ae89af41.webp 480w, /paisagem/mendoza/01_hu_a31d7a2c07964d19.webp 800w, /paisagem/mendoza/01_hu_bbf75a9fb7432ab2.webp 1200w"
+  sizes="390px"
   width="1200" height="800"
-  alt="Sicília" fetchpriority="high">
-
-      </span>
-      <span class="legenda">
-        <span class="titulo">Sicília</span><span class="sub">2020</span>
-      </span>
-    </a>
-  </li>
-  <li>
-    <a href="/projetos/passantes/">
-      <span class="moldura"><img src="/street/mendoza/02_hu_621ab75cf8ea1b8f.webp"
-  srcset="/street/mendoza/02_hu_621ab75cf8ea1b8f.webp 480w, /street/mendoza/02_hu_bb164279507206e8.webp 800w, /street/mendoza/02_hu_431e3a8513d98ad4.webp 1200w"
-  sizes="(min-width: 700px) 50vw, 100vw"
-  width="1200" height="800"
-  alt="Passantes" fetchpriority="high">
-
-      </span>
-      <span class="legenda">
-        <span class="titulo">Passantes</span><span class="sub">Cidades, 2009–2025</span>
-      </span>
-    </a>
-  </li>
-  <li>
-    <a href="/projetos/fim-do-mundo/">
-      <span class="moldura"><img src="/paisagem/ushuaia/01_hu_c9d48af62f4afe29.webp"
+  alt="" fetchpriority="high">
+</span>
+      <span data-projeto="/projetos/fim-do-mundo/"><img src="/paisagem/ushuaia/01_hu_c9d48af62f4afe29.webp"
   srcset="/paisagem/ushuaia/01_hu_c9d48af62f4afe29.webp 480w, /paisagem/ushuaia/01_hu_25f500146d298e71.webp 800w, /paisagem/ushuaia/01_hu_384633fab8134ed6.webp 1200w"
-  sizes="(min-width: 700px) 50vw, 100vw"
+  sizes="390px"
   width="1200" height="800"
-  alt="Fim do Mundo" loading="lazy" decoding="async">
-
-      </span>
-      <span class="legenda">
-        <span class="titulo">Fim do Mundo</span><span class="sub">Ushuaia, 2022</span>
-      </span>
-    </a>
-  </li>
-  <li>
-    <a href="/projetos/linhas/">
-      <span class="moldura"><img src="/street/natal_2023/03_hu_694472cd27b71ca7.webp"
-  srcset="/street/natal_2023/03_hu_694472cd27b71ca7.webp 480w, /street/natal_2023/03_hu_24b9e0a6b1c23e2e.webp 800w, /street/natal_2023/03_hu_6d9db8231ac6e90.webp 1200w"
-  sizes="(min-width: 700px) 50vw, 100vw"
-  width="1200" height="800"
-  alt="Linhas" loading="lazy" decoding="async">
-
-      </span>
-      <span class="legenda">
-        <span class="titulo">Linhas</span><span class="sub">Arquitetura, 2018–2025</span>
-      </span>
-    </a>
-  </li>
-  <li>
-    <a href="/projetos/sertao/">
-      <span class="moldura"><img src="/paisagem/sao_raimundo_nonato/01_hu_81c24c7e112e87fe.webp"
-  srcset="/paisagem/sao_raimundo_nonato/01_hu_81c24c7e112e87fe.webp 480w, /paisagem/sao_raimundo_nonato/01_hu_684b22e29c285b00.webp 800w, /paisagem/sao_raimundo_nonato/01_hu_15aeecbd4fef1cb7.webp 1200w"
-  sizes="(min-width: 700px) 50vw, 100vw"
-  width="1200" height="800"
-  alt="Sertão" loading="lazy" decoding="async">
-
-      </span>
-      <span class="legenda">
-        <span class="titulo">Sertão</span><span class="sub">Piauí e Rio Grande do Norte, 2018–2019</span>
-      </span>
-    </a>
-  </li>
-  <li>
-    <a href="/projetos/noturnos/">
-      <span class="moldura"><img src="/paisagem/galinhos/01_hu_fbc7d8c00fb1bbed.webp"
+  alt="" loading="lazy" decoding="async">
+</span>
+      <span data-projeto="/projetos/noturnos/"><img src="/paisagem/galinhos/01_hu_fbc7d8c00fb1bbed.webp"
   srcset="/paisagem/galinhos/01_hu_fbc7d8c00fb1bbed.webp 480w, /paisagem/galinhos/01_hu_508b3b88a2421753.webp 800w, /paisagem/galinhos/01_hu_dbd02093d9f026e8.webp 1200w"
-  sizes="(min-width: 700px) 50vw, 100vw"
+  sizes="390px"
   width="1200" height="800"
-  alt="Noturnos" loading="lazy" decoding="async">
-
-      </span>
-      <span class="legenda">
-        <span class="titulo">Noturnos</span><span class="sub">Céu noturno, 2020–2025</span>
-      </span>
-    </a>
-  </li>
-  <li>
-    <a href="/projetos/litoral/">
-      <span class="moldura"><img src="/paisagem/natal/05_hu_c1d7982f29a45b5a.webp"
+  alt="" loading="lazy" decoding="async">
+</span>
+      <span data-projeto="/projetos/sicilia/"><img src="/paisagem/agrigento/01_hu_ec98b615eba93573.webp"
+  srcset="/paisagem/agrigento/01_hu_ec98b615eba93573.webp 480w, /paisagem/agrigento/01_hu_c59ec332109192c9.webp 800w, /paisagem/agrigento/01_hu_cca2f497170ae062.webp 1200w"
+  sizes="390px"
+  width="1200" height="800"
+  alt="" loading="lazy" decoding="async">
+</span>
+      <span data-projeto="/projetos/litoral/"><img src="/paisagem/natal/05_hu_c1d7982f29a45b5a.webp"
   srcset="/paisagem/natal/05_hu_c1d7982f29a45b5a.webp 480w, /paisagem/natal/05_hu_a4a9453f274bb398.webp 800w, /paisagem/natal/05_hu_5828672ec086dc01.webp 1200w"
-  sizes="(min-width: 700px) 50vw, 100vw"
+  sizes="390px"
   width="1200" height="800"
-  alt="Litoral" loading="lazy" decoding="async">
-
-      </span>
-      <span class="legenda">
-        <span class="titulo">Litoral</span><span class="sub">Rio Grande do Norte e Bahia, 2019–2022</span>
-      </span>
-    </a>
-  </li>
-  <li>
-    <a href="/projetos/cronica/">
-      <span class="moldura"><img src="/exposicoes/2018_natal/01_hu_a8704c2dc14fc93e.webp"
+  alt="" loading="lazy" decoding="async">
+</span>
+      <span data-projeto="/projetos/linhas/"><img src="/street/natal_2023/03_hu_694472cd27b71ca7.webp"
+  srcset="/street/natal_2023/03_hu_694472cd27b71ca7.webp 480w, /street/natal_2023/03_hu_24b9e0a6b1c23e2e.webp 800w, /street/natal_2023/03_hu_6d9db8231ac6e90.webp 1200w"
+  sizes="390px"
+  width="1200" height="800"
+  alt="" loading="lazy" decoding="async">
+</span>
+      <span data-projeto="/projetos/cronica/"><img src="/exposicoes/2018_natal/01_hu_a8704c2dc14fc93e.webp"
   srcset="/exposicoes/2018_natal/01_hu_a8704c2dc14fc93e.webp 480w, /exposicoes/2018_natal/01_hu_d8272f501cc206b4.webp 800w, /exposicoes/2018_natal/01_hu_d8cd86f1abfbdbf0.webp 1200w"
-  sizes="(min-width: 700px) 50vw, 100vw"
+  sizes="390px"
   width="1200" height="800"
-  alt="Crônica" loading="lazy" decoding="async">
+  alt="" loading="lazy" decoding="async">
+</span>
+      <span data-projeto="/projetos/sertao/"><img src="/paisagem/sao_raimundo_nonato/01_hu_81c24c7e112e87fe.webp"
+  srcset="/paisagem/sao_raimundo_nonato/01_hu_81c24c7e112e87fe.webp 480w, /paisagem/sao_raimundo_nonato/01_hu_684b22e29c285b00.webp 800w, /paisagem/sao_raimundo_nonato/01_hu_15aeecbd4fef1cb7.webp 1200w"
+  sizes="390px"
+  width="1200" height="800"
+  alt="" loading="lazy" decoding="async">
+</span>
+      <span data-projeto="/projetos/passantes/"><img src="/street/mendoza/02_hu_621ab75cf8ea1b8f.webp"
+  srcset="/street/mendoza/02_hu_621ab75cf8ea1b8f.webp 480w, /street/mendoza/02_hu_bb164279507206e8.webp 800w, /street/mendoza/02_hu_431e3a8513d98ad4.webp 1200w"
+  sizes="390px"
+  width="1200" height="800"
+  alt="" loading="lazy" decoding="async">
+</span>
+    </div>
+    <div class="apresentacao"><p>Paisagens, ruas e pequenos acontecimentos do cotidiano.</p>
+</div>
+  </div>
+  <section class="lista lugares">
+    <h2>— lugares</h2>
+    <ul>
+      <li>
+        <a href="/projetos/cordilheira/"><img src="/paisagem/mendoza/01_hu_e967afa095927dbd.webp"
+  srcset="/paisagem/mendoza/01_hu_e967afa095927dbd.webp 240w, /paisagem/mendoza/01_hu_b82b22b0ae89af41.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
 
-      </span>
-      <span class="legenda">
-        <span class="titulo">Crônica</span><span class="sub">Natal e Tramandaí, 2018–2024</span>
-      </span>
-    </a>
-  </li>
-</ul>
+          <span class="nome">Cordilheira</span> <span class="meta">’25</span>
+        </a>
+      </li>
+      <li>
+        <a href="/projetos/fim-do-mundo/"><img src="/paisagem/ushuaia/01_hu_6d74208a535995e1.webp"
+  srcset="/paisagem/ushuaia/01_hu_6d74208a535995e1.webp 240w, /paisagem/ushuaia/01_hu_c9d48af62f4afe29.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
+
+          <span class="nome">Fim do Mundo</span> <span class="meta">’22</span>
+        </a>
+      </li>
+      <li>
+        <a href="/projetos/sicilia/"><img src="/paisagem/agrigento/01_hu_2d4ad35973adb73b.webp"
+  srcset="/paisagem/agrigento/01_hu_2d4ad35973adb73b.webp 240w, /paisagem/agrigento/01_hu_ec98b615eba93573.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
+
+          <span class="nome">Sicília</span> <span class="meta">’20</span>
+        </a>
+      </li>
+      <li>
+        <a href="/projetos/litoral/"><img src="/paisagem/natal/05_hu_5bbff3876f469ccf.webp"
+  srcset="/paisagem/natal/05_hu_5bbff3876f469ccf.webp 240w, /paisagem/natal/05_hu_c1d7982f29a45b5a.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
+
+          <span class="nome">Litoral</span> <span class="meta">’19–’22</span>
+        </a>
+      </li>
+      <li>
+        <a href="/projetos/sertao/"><img src="/paisagem/sao_raimundo_nonato/01_hu_87386733e5cf1bfd.webp"
+  srcset="/paisagem/sao_raimundo_nonato/01_hu_87386733e5cf1bfd.webp 240w, /paisagem/sao_raimundo_nonato/01_hu_81c24c7e112e87fe.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
+
+          <span class="nome">Sertão</span> <span class="meta">’18–’19</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="lista temas">
+    <h2>— temas</h2>
+    <ul>
+      <li>
+        <a href="/projetos/noturnos/"><img src="/paisagem/galinhos/01_hu_79099e3993beb1.webp"
+  srcset="/paisagem/galinhos/01_hu_79099e3993beb1.webp 240w, /paisagem/galinhos/01_hu_fbc7d8c00fb1bbed.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
+
+          <span class="nome">Noturnos</span> <span class="meta">’20–’25</span>
+        </a>
+      </li>
+      <li>
+        <a href="/projetos/linhas/"><img src="/street/natal_2023/03_hu_99466fe92356bc22.webp"
+  srcset="/street/natal_2023/03_hu_99466fe92356bc22.webp 240w, /street/natal_2023/03_hu_694472cd27b71ca7.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
+
+          <span class="nome">Linhas</span> <span class="meta">’18–’25</span>
+        </a>
+      </li>
+      <li>
+        <a href="/projetos/cronica/"><img src="/exposicoes/2018_natal/01_hu_b0d01855e20de8cd.webp"
+  srcset="/exposicoes/2018_natal/01_hu_b0d01855e20de8cd.webp 240w, /exposicoes/2018_natal/01_hu_a8704c2dc14fc93e.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
+
+          <span class="nome">Crônica</span> <span class="meta">’18–’24</span>
+        </a>
+      </li>
+      <li>
+        <a href="/projetos/passantes/"><img src="/street/mendoza/02_hu_83b9b945030ec59b.webp"
+  srcset="/street/mendoza/02_hu_83b9b945030ec59b.webp 240w, /street/mendoza/02_hu_621ab75cf8ea1b8f.webp 480w"
+  sizes="96px"
+  width="480" height="320"
+  alt="" class="mini" loading="lazy" decoding="async">
+
+          <span class="nome">Passantes</span> <span class="meta">’09–’25</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</div>
+<script>
+  (() => {
+    const amostras = document.querySelectorAll('.quadro [data-projeto]');
+    document.querySelectorAll('.lista a').forEach((link) => {
+      const mostrar = () => amostras.forEach((a) => a.classList.toggle('ativa', a.dataset.projeto === link.getAttribute('href')));
+      link.addEventListener('mouseenter', mostrar);
+      link.addEventListener('focus', mostrar);
+    });
+  })();
+</script>
 
 
   </main>

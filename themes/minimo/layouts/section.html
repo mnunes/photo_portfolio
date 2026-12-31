@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- if eq .Section "projetos" }}
-  {{ partial "grade.html" (dict "paginas" .Pages.ByWeight "classe" "projetos" "destaque" true) }}
+  {{ partial "indice.html" (dict "paginas" .Pages.ByWeight) }}
 {{- else }}
 <header class="cabecalho">
   <h1>{{ .Title }}</h1>

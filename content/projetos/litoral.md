@@ -1,7 +1,8 @@
 ---
 title: Litoral
 subtitulo: Rio Grande do Norte e Bahia, 2019–2022
-weight: 8
+grupo: lugares
+weight: 5
 capa: paisagem/natal/05.jpg
 fotos:
   - paisagem/salvador/01.jpg

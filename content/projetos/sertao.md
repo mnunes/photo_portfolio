@@ -1,7 +1,8 @@
 ---
 title: Sertão
 subtitulo: Piauí e Rio Grande do Norte, 2018–2019
-weight: 6
+grupo: lugares
+weight: 8
 fotos:
   - paisagem/sao_raimundo_nonato/01.jpg
   - paisagem/serra_de_sao_bento/02.jpg

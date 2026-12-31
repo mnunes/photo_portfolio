@@ -3,21 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agrigento (2020) — Marcus Nunes</title>
+  <title>agrigento (2020) — marcus nunes</title>
   <meta name="description" content="Fotografia de Marcus Nunes — paisagem, rua e ensaios em preto e branco.">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#fcfcfd">
   <script>
      
     try {
-      if (localStorage.getItem('tema') === 'claro') {
-        document.documentElement.dataset.tema = 'claro';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
-      }
+      const salvo = localStorage.getItem('tema');
+      if (salvo === 'claro' || salvo === 'escuro') document.documentElement.dataset.tema = salvo;
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB&#43;Garamond:ital,wght@0,400;0,500;1,400&amp;family=Hanken&#43;Grotesk:ital,wght@0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&amp;family=Roboto&#43;Condensed:wght@300&amp;display=swap">
   <link rel="canonical" href="https://fotografia.marcusnunes.me/paisagem/agrigento/">
   <meta property="og:title" content="Agrigento (2020) — Marcus Nunes">
   <meta property="og:description" content="Fotografia de Marcus Nunes — paisagem, rua e ensaios em preto e branco.">
@@ -25,8 +23,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://fotografia.marcusnunes.me/paisagem/agrigento/01_hu_b7168544f5dff7cd.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/main.min.15adbad91af9c04db8e8a20d5c7f66d3918eaf6d85c876c59e2c183dfed9a0f7.css" integrity="sha256-Fa262Rr5wE246KINXH9m05GOr22FyHbFniwYPf7ZoPc=">
-  <style>:root { --serif: "EB Garamond", Garamond, "Times New Roman", serif; --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }</style>
+  <link rel="stylesheet" href="/css/main.min.277d907f4e7445011c09997d70eb053f9216b57ac98ab0c54511276d3e1eb019.css" integrity="sha256-J32Qf050RQEcCZl9cOsFP5IWtXrJirDFRREnbT4esBk=">
+  <style>:root { --serif: "Spectral", Georgia, "Times New Roman", serif; --sans: "Spectral", Georgia, "Times New Roman", serif; }</style>
 </head>
 <body class="page paisagem">
   <header class="site-header">
@@ -48,19 +46,26 @@
     (() => {
       const raiz = document.documentElement;
       const botao = document.querySelector('.tema');
-      const rotular = () => {
-        const texto = raiz.dataset.tema === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
+      const sistema = matchMedia('(prefers-color-scheme: dark)');
+      const doSistema = () => sistema.matches ? 'escuro' : 'claro';
+      const atual = () => raiz.dataset.tema || doSistema();
+      const atualizar = () => {
+        const texto = atual() === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
         botao.setAttribute('aria-label', texto);
         botao.title = texto;
+        document.querySelector('meta[name="theme-color"]').content = atual() === 'claro' ? '#fcfcfd' : '#191b1f';
       };
       botao.addEventListener('click', () => {
-        const claro = raiz.dataset.tema !== 'claro';
-        if (claro) raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
-        document.querySelector('meta[name="theme-color"]').content = claro ? '#ffffff' : '#111111';
-        try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch (e) {}
-        rotular();
+        const novo = atual() === 'claro' ? 'escuro' : 'claro';
+         
+        if (novo === doSistema()) delete raiz.dataset.tema; else raiz.dataset.tema = novo;
+        try {
+          if (raiz.dataset.tema) localStorage.setItem('tema', novo); else localStorage.removeItem('tema');
+        } catch (e) {}
+        atualizar();
       });
-      rotular();
+      sistema.addEventListener('change', atualizar);
+      atualizar();
       botao.hidden = false;
     })();
   </script>
@@ -68,16 +73,14 @@
   <main>
     
 <article class="album">
-  <header class="cabecalho dividido">
-    <div>
-      <h1>Agrigento</h1>
-      <p class="sub">Paisagem · 2020 · 5 fotografias</p>
-    </div>
+  <header class="cabecalho">
+    <h1><a href="/paisagem/">Paisagem</a> <span>Agrigento</span></h1>
     <div class="texto">
       
       
       
     </div>
+    <p class="sub">2020 — 5 fotografias</p>
   </header>
 
   <div class="sequencia">
@@ -129,7 +132,7 @@
 </div>
 
     <nav class="proximo" aria-label="Voltar">
-      <p class="voltar"><a href="/arquivo/">← Voltar ao arquivo</a></p>
+      <p class="voltar"><a href="/arquivo/">← Voltar a todas as fotos</a></p>
     </nav>
 </article>
 

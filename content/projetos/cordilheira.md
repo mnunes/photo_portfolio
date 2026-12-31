@@ -1,6 +1,7 @@
 ---
 title: Cordilheira
 subtitulo: Mendoza, 2025
+grupo: lugares
 weight: 1
 fotos:
   - paisagem/mendoza/01.jpg

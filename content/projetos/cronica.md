@@ -1,7 +1,8 @@
 ---
 title: Crônica
 subtitulo: Natal e Tramandaí, 2018–2024
-weight: 9
+grupo: temas
+weight: 7
 fotos:
   - exposicoes/2018_natal/01.jpg
   - street/natal/02.jpg

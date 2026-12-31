@@ -5,4 +5,4 @@ resources:
   - src: capa.jpg
 ---
 
-Paisagens, ruas e pequenos acontecimentos do cotidiano *organizados em projetos.*
+Paisagens, ruas e pequenos acontecimentos do cotidiano.

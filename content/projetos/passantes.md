@@ -1,7 +1,8 @@
 ---
 title: Passantes
 subtitulo: Cidades, 2009–2025
-weight: 3
+grupo: temas
+weight: 9
 fotos:
   - street/mendoza/02.jpg
   - street/mendoza/03.jpg

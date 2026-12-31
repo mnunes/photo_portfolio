@@ -1,7 +1,8 @@
 ---
 title: Sicília
 subtitulo: 2020
-weight: 2
+grupo: lugares
+weight: 4
 fotos:
   - paisagem/agrigento/01.jpg
   - paisagem/etna/01.jpg

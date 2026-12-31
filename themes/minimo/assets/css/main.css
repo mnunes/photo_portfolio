@@ -1,27 +1,38 @@
 /* ---------- Tokens ---------- */
-/* Cinzas neutros, sem cor de destaque: a cor vem só das fotografias. */
+/* Cinzas neutros e um único destaque amarelo, no menu e nos títulos do índice. */
 :root {
-  --fundo: #111;
-  --fundo-2: #1b1b1b;
-  --texto: #e4e4e4;
-  --suave: #8e8e8e;
-  --linha: #2a2a2a;
-  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
-  --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --margem: clamp(1.25rem, 5vw, 4rem);
-  --largura: 1320px;
-  --coluna: 1000px;
-  color-scheme: dark;
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --sans: var(--serif);
+  --condensada: "Roboto Condensed", "Helvetica Neue", "Arial Narrow", sans-serif;
+  --margem: clamp(1.25rem, 5vw, 2.25rem);
+  --largura: 1040px;
+  --destaque: #ffb700;
+  --fundo: #fcfcfd;
+  --fundo-2: #efeff1;
+  --texto: #2f333a;
+  --suave: #6f757e;
+  --linha: #cfd2d7;
+  color-scheme: light;
 }
 
-/* Tema claro, escolhido pelo botão do cabeçalho. O escuro é o padrão. */
-:root[data-tema="claro"] {
-  --fundo: #fff;
-  --fundo-2: #eee;
-  --texto: #111;
-  --suave: #6a6a6a;
-  --linha: #dcdcdc;
-  color-scheme: light;
+/* O padrão é o tema do sistema; data-tema, posto pelo botão, sobrepõe. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fundo: #191b1f;
+    --fundo-2: #23262b;
+    --texto: #e2e4e8;
+    --suave: #8d939c;
+    --linha: #40444b;
+    color-scheme: dark;
+  }
+}
+:root[data-tema="escuro"] {
+  --fundo: #191b1f;
+  --fundo-2: #23262b;
+  --texto: #e2e4e8;
+  --suave: #8d939c;
+  --linha: #40444b;
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -32,8 +43,9 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font: 400 15px/1.65 var(--sans);
+  font: 400 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
+  text-transform: lowercase;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -43,109 +55,127 @@ main { flex: 1; width: 100%; max-width: var(--largura); margin: 0 auto; padding:
 
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+button { text-transform: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 ::selection { background: var(--texto); color: var(--fundo); }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
 h1 { font-size: clamp(2.4rem, 4.5vw, 3.2rem); line-height: 1.1; }
-h2 { font-size: 1.6rem; line-height: 1.2; }
+h2 { font-size: 1.25rem; line-height: 1.2; }
 h3 { font-size: 1rem; }
 
 /* ---------- Cabeçalho ---------- */
 .site-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 0.75rem 2rem;
+  gap: 1rem 2rem;
   width: 100%;
   max-width: var(--largura);
   margin: 0 auto;
-  padding: 1.5rem var(--margem) 2.5rem;
+  padding: clamp(2rem, 7vw, 5.25rem) var(--margem) clamp(2.5rem, 6vw, 4.5rem);
 }
-.site-title { font-family: var(--serif); font-size: 1.75rem; line-height: 1; }
-.site-header ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; padding: 0; }
+.site-title { font-family: var(--condensada); font-weight: 300; font-size: 2.6rem; line-height: 1; letter-spacing: -0.01em; text-transform: lowercase; }
+.site-title:hover { text-decoration: none; }
+.site-header ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; margin: 0; padding: 0; text-transform: lowercase; font-size: 1.1rem; }
 .site-header nav a { color: var(--suave); }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--texto); }
-.site-header nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--destaque); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 
 .site-header .tema { font: inherit; color: var(--suave); background: none; border: 0; padding: 0; cursor: pointer; }
 .site-header .tema:hover { color: var(--texto); }
 .site-header .tema:not([hidden]) { display: block; }
-.tema svg { display: block; width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.tema .lua, :root[data-tema="claro"] .tema .sol { display: none; }
-:root[data-tema="claro"] .tema .lua { display: block; }
+.tema svg { display: block; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Sol no tema escuro, lua no claro. */
+.tema .sol { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .tema .sol { display: block; }
+  :root:not([data-tema="claro"]) .tema .lua { display: none; }
+}
+:root[data-tema="escuro"] .tema .sol { display: block; }
+:root[data-tema="escuro"] .tema .lua { display: none; }
 
-@media (max-width: 480px) { .site-header ul { column-gap: 0.65rem; font-size: 0.85rem; } }
+@media (max-width: 480px) { .site-header ul { column-gap: 0.9rem; font-size: 0.95rem; } }
 
 /* ---------- Rodapé ---------- */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: 0.5rem 2rem;
   width: 100%;
   max-width: var(--largura);
-  margin: 6rem auto 0;
+  justify-content: center;
+  margin: 7rem auto 0;
   padding: 0 var(--margem) 2rem;
   font-size: 0.85rem;
   color: var(--suave);
 }
 
-/* ---------- Página inicial ---------- */
-.intro { max-width: 34rem; margin: 0 0 2.5rem; }
-.intro p { margin: 0; font-size: 1.1rem; line-height: 1.7; }
-.intro em { font-style: normal; }
+/* ---------- Índice de projetos ---------- */
+.indice { display: grid; gap: 3rem 2rem; align-items: start; }
+.indice h2 { color: var(--destaque); font-size: 1.1rem; font-style: italic; margin-bottom: 1rem; }
+.indice ul { list-style: none; margin: 0; padding: 0; text-transform: lowercase; }
+.lista a { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; }
+.lista a:hover { text-decoration: none; }
+.lista a:hover .nome, .lista a:focus-visible .nome { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.lista .meta { font-size: 0.75rem; color: var(--suave); }
+.apresentacao { color: var(--suave); font-size: 0.9rem; }
+.apresentacao p { margin: 0; }
+.apresentacao em { font-style: normal; }
+.quadro { display: none; }
+.lista .mini { width: 6rem; flex: none; margin-right: 0.5rem; }
+@media (min-width: 800px) {
+  .indice { grid-template-columns: minmax(0, 390px) minmax(max-content, 1fr) minmax(max-content, 1fr); }
+  .lista .mini { display: none; }
+  /* As duas listas em zigue-zague, como um itinerário. */
+  .lista li:nth-child(even) { padding-left: 1.25rem; }
+  .amostra { position: sticky; top: 2rem; padding-top: 3.5rem; }
+  .quadro { display: block; aspect-ratio: 3 / 2; background: var(--fundo-2); margin-bottom: 1rem; }
+  .quadro span { display: none; }
+  .quadro span.ativa { display: block; }
+  .quadro img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+}
 
 /* ---------- Grade de capas ---------- */
 .grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 2.5rem 1.25rem; }
 @media (min-width: 700px) { .grade { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1200px) { .grade.exposicoes { grid-template-columns: repeat(3, 1fr); } }
-.grade .destaque { grid-column: 1 / -1; }
 .grade a { display: block; }
 .grade a:hover { text-decoration: none; }
-/* Borda fina em volta de cada projeto (foto e legenda), sem cantos arredondados. */
-.grade.projetos a { height: 100%; padding: 0.6rem; border: 1px solid var(--linha); }
 .moldura { display: block; background: var(--fundo-2); }
 .moldura img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.destaque .moldura img { aspect-ratio: 2 / 1; }
 /* Legenda como etiqueta de exposição: título e, ao lado, lugar e ano. */
 .grade .legenda { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; margin-top: 0.6rem; }
 .grade .titulo { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
-.destaque .titulo { font-size: 1.9rem; }
 .grade a:hover .titulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .grade .sub { color: var(--suave); font-style: italic; }
 
 /* ---------- Cabeçalho de páginas ---------- */
-.cabecalho { margin: 0 0 3rem; max-width: 34rem; }
-.cabecalho .sub { margin: 0.5rem 0 0; color: var(--suave); font-style: italic; }
-.cabecalho .texto { margin-top: 1.25rem; }
-.cabecalho .texto p { margin: 0 0 1em; }
-.cabecalho.dividido { max-width: var(--coluna); margin-left: auto; margin-right: auto; display: grid; gap: 1.25rem 4rem; }
-@media (min-width: 860px) {
-  .cabecalho.dividido { grid-template-columns: 1fr 1fr; align-items: start; }
-  .cabecalho.dividido .texto { margin: 0.5rem 0 0; }
-}
-.cabecalho.dividido .texto:empty { display: none; }
+.cabecalho { margin: 0 0 2.5rem; max-width: 40rem; }
+.cabecalho h1 { font-size: 1.25rem; line-height: 1.4; text-transform: lowercase; }
+header.cabecalho > h1:only-of-type:first-child { font-weight: 600; }
+.projeto .cabecalho h1, .album .cabecalho h1 { font-weight: 400; }
+.projeto .cabecalho h1 a, .album .cabecalho h1 a { font-weight: 600; }
+.cabecalho h1 a { font-weight: 600; margin-right: 0.4rem; }
+.cabecalho h1 span { color: var(--suave); }
+.cabecalho .sub { margin: 0.5rem 0 0; color: var(--suave); font-size: 0.9rem; }
+.cabecalho .texto { margin-top: 0.75rem; }
+.cabecalho .texto p { margin: 0 0 0.5em; }
+.cabecalho .texto:empty { display: none; }
 .catalogo a, .cabecalho .texto p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 
 /* ---------- Sequência de fotos (proporções originais, limitadas à altura da tela) ---------- */
-.sequencia { display: flex; flex-direction: column; align-items: center; gap: clamp(3.5rem, 9vw, 7rem); }
+.sequencia { display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); }
 .foto { margin: 0; width: min(100%, calc(88vh * var(--ar, 1.5))); width: min(100%, calc(88svh * var(--ar, 1.5))); }
 .foto a { display: block; cursor: zoom-in; background: var(--fundo-2); }
 .foto img { width: 100%; aspect-ratio: var(--ar); }
 .foto figcaption { display: flex; gap: 0.75rem; align-items: baseline; margin-top: 0.6rem; font-size: 0.85rem; color: var(--suave); font-style: italic; }
 
-/* ---------- Próximo projeto ---------- */
-.proximo { max-width: var(--coluna); margin: 6rem auto 0; }
-.proximo .vizinhos { display: grid; gap: 2.5rem 1.25rem; }
-@media (min-width: 700px) { .proximo .vizinhos { grid-template-columns: 1fr 1fr; } .proximo .seguinte { text-align: right; } }
-.proximo .vizinhos > a { display: grid; gap: 0.6rem; align-content: start; }
-.proximo .vizinhos > a:hover { text-decoration: none; }
-.proximo .vizinhos > a:hover .titulo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
-.proximo .titulo { font-family: var(--serif); font-size: 1.5rem; }
-.proximo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.voltar { margin: 2rem 0 0; color: var(--suave); }
+/* ---------- Projeto anterior e próximo ---------- */
+.proximo { margin: 4rem 0 0; color: var(--suave); font-size: 1.15rem; text-transform: lowercase; }
+.proximo.entre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+.proximo a:hover { color: var(--texto); }
 
 /* ---------- Arquivo ---------- */
 .ordem { display: flex; align-items: baseline; gap: 1rem; margin: -1rem 0 2.5rem; color: var(--suave); }
@@ -167,7 +197,7 @@ h3 { font-size: 1rem; }
 
 /* ---------- Texto corrido (Sobre) ---------- */
 .prosa { max-width: 38rem; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
-.prosa h1 { margin-bottom: 1.5rem; }
+.prosa h1 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; text-transform: lowercase; }
 .prosa p { margin: 0 0 1.2em; }
 .prosa p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .prosa p a:hover { text-decoration-thickness: 2px; }

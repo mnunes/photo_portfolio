@@ -1,7 +1,8 @@
 ---
 title: Fim do Mundo
 subtitulo: Ushuaia, 2022
-weight: 4
+grupo: lugares
+weight: 2
 fotos:
   - paisagem/ushuaia/01.jpg
   - paisagem/ushuaia/09.jpg

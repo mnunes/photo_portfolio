@@ -3,21 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Noturnos — Marcus Nunes</title>
+  <title>noturnos — marcus nunes</title>
   <meta name="description" content="Céu noturno, 2020–2025">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#fcfcfd">
   <script>
      
     try {
-      if (localStorage.getItem('tema') === 'claro') {
-        document.documentElement.dataset.tema = 'claro';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
-      }
+      const salvo = localStorage.getItem('tema');
+      if (salvo === 'claro' || salvo === 'escuro') document.documentElement.dataset.tema = salvo;
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB&#43;Garamond:ital,wght@0,400;0,500;1,400&amp;family=Hanken&#43;Grotesk:ital,wght@0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&amp;family=Roboto&#43;Condensed:wght@300&amp;display=swap">
   <link rel="canonical" href="https://fotografia.marcusnunes.me/projetos/noturnos/">
   <meta property="og:title" content="Noturnos — Marcus Nunes">
   <meta property="og:description" content="Céu noturno, 2020–2025">
@@ -25,8 +23,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://fotografia.marcusnunes.me/paisagem/galinhos/01_hu_a3f8fbd5e3bced81.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/main.min.15adbad91af9c04db8e8a20d5c7f66d3918eaf6d85c876c59e2c183dfed9a0f7.css" integrity="sha256-Fa262Rr5wE246KINXH9m05GOr22FyHbFniwYPf7ZoPc=">
-  <style>:root { --serif: "EB Garamond", Garamond, "Times New Roman", serif; --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; }</style>
+  <link rel="stylesheet" href="/css/main.min.277d907f4e7445011c09997d70eb053f9216b57ac98ab0c54511276d3e1eb019.css" integrity="sha256-J32Qf050RQEcCZl9cOsFP5IWtXrJirDFRREnbT4esBk=">
+  <style>:root { --serif: "Spectral", Georgia, "Times New Roman", serif; --sans: "Spectral", Georgia, "Times New Roman", serif; }</style>
 </head>
 <body class="page projetos">
   <header class="site-header">
@@ -48,19 +46,26 @@
     (() => {
       const raiz = document.documentElement;
       const botao = document.querySelector('.tema');
-      const rotular = () => {
-        const texto = raiz.dataset.tema === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
+      const sistema = matchMedia('(prefers-color-scheme: dark)');
+      const doSistema = () => sistema.matches ? 'escuro' : 'claro';
+      const atual = () => raiz.dataset.tema || doSistema();
+      const atualizar = () => {
+        const texto = atual() === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
         botao.setAttribute('aria-label', texto);
         botao.title = texto;
+        document.querySelector('meta[name="theme-color"]').content = atual() === 'claro' ? '#fcfcfd' : '#191b1f';
       };
       botao.addEventListener('click', () => {
-        const claro = raiz.dataset.tema !== 'claro';
-        if (claro) raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
-        document.querySelector('meta[name="theme-color"]').content = claro ? '#ffffff' : '#111111';
-        try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch (e) {}
-        rotular();
+        const novo = atual() === 'claro' ? 'escuro' : 'claro';
+         
+        if (novo === doSistema()) delete raiz.dataset.tema; else raiz.dataset.tema = novo;
+        try {
+          if (raiz.dataset.tema) localStorage.setItem('tema', novo); else localStorage.removeItem('tema');
+        } catch (e) {}
+        atualizar();
       });
-      rotular();
+      sistema.addEventListener('change', atualizar);
+      atualizar();
       botao.hidden = false;
     })();
   </script>
@@ -68,17 +73,15 @@
   <main>
     
 <article class="projeto">
-  <header class="cabecalho dividido">
-    <div>
-      <h1>Noturnos</h1>
-      <p class="sub">Céu noturno, 2020–2025 · 8 fotografias</p>
-    </div>
+  <header class="cabecalho">
+    <h1><a href="/">projetos</a> <span>Noturnos</span></h1>
     <div class="texto">
       <p>A Via Láctea sobre o sertão potiguar, o litoral e a cordilheira dos Andes, longe das luzes da cidade.</p>
 
       
       
     </div>
+    <p class="sub">Céu noturno, 2020–2025 — 8 fotografias</p>
   </header>
 
   <div class="sequencia">
@@ -156,28 +159,9 @@
   </figure>
 </div>
 
-    <nav class="proximo" aria-label="Navegação entre projetos">
-      <div class="vizinhos">
-        <a class="anterior" aria-label="Projeto anterior: Sertão" href="/projetos/sertao/" rel="prev">
-          <span class="titulo"><span aria-hidden="true">←</span> Sertão</span>
-          <img src="/paisagem/sao_raimundo_nonato/01_hu_5e5baceb0e2bb43c.webp"
-  srcset="/paisagem/sao_raimundo_nonato/01_hu_5e5baceb0e2bb43c.webp 600w, /paisagem/sao_raimundo_nonato/01_hu_6f695a843a42a765.webp 1000w, /paisagem/sao_raimundo_nonato/01_hu_e7f7f0c51c1c9a52.webp 1400w"
-  sizes="(min-width: 1100px) 500px, (min-width: 700px) 50vw, 100vw"
-  width="1400" height="933"
-  alt="" loading="lazy" decoding="async">
-
-        </a>
-        <a class="seguinte" aria-label="Próximo projeto: Litoral" href="/projetos/litoral/" rel="next">
-          <span class="titulo">Litoral <span aria-hidden="true">→</span></span>
-          <img src="/paisagem/natal/05_hu_43be2c8f79e5fc11.webp"
-  srcset="/paisagem/natal/05_hu_43be2c8f79e5fc11.webp 600w, /paisagem/natal/05_hu_12c0976c8b229484.webp 1000w, /paisagem/natal/05_hu_dabe38e89dc5cd35.webp 1400w"
-  sizes="(min-width: 1100px) 500px, (min-width: 700px) 50vw, 100vw"
-  width="1400" height="933"
-  alt="" loading="lazy" decoding="async">
-
-        </a>
-      </div>
-      <p class="voltar"><a href="/">Todos os projetos</a></p>
+    <nav class="proximo entre" aria-label="Navegação entre projetos">
+      <a rel="prev" href="/projetos/fim-do-mundo/" aria-label="Projeto anterior: Fim do Mundo">« Fim do Mundo</a>
+      <a rel="next" href="/projetos/sicilia/" aria-label="Próximo projeto: Sicília">Sicília »</a>
     </nav>
 </article>
 

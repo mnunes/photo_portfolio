@@ -27,7 +27,7 @@ Caos queira criar a sua versão deste repositório, siga os passos a seguir:
 
 # Organização
 
-- `content/projetos/`: os projetos exibidos na página inicial. Cada projeto é um arquivo `.md` com título, subtítulo, ordem (`weight`), um texto curto e a lista `fotos`, com caminhos para imagens dos álbuns (ex.: `paisagem/mendoza/01.jpg`). Para trocar a legenda de uma foto use `- {src: paisagem/mendoza/01.jpg, legenda: "Texto"}`; para escolher a capa, `capa: caminho/da/foto.jpg`.
+- `content/projetos/`: os projetos exibidos na página inicial. Cada projeto é um arquivo `.md` com título, subtítulo, grupo (`lugares` ou `temas`, as duas listas da página inicial), ordem (`weight`, hoje do mais recente ao mais antigo, pelo ano inicial), um texto curto e a lista `fotos`, com caminhos para imagens dos álbuns (ex.: `paisagem/mendoza/01.jpg`). Para trocar a legenda de uma foto use `- {src: paisagem/mendoza/01.jpg, legenda: "Texto"}`; para escolher a capa, `capa: caminho/da/foto.jpg`.
 - `content/paisagem/` e `content/street/`: os álbuns originais por lugar, listados na página **Arquivo**.
 - `content/exposicoes/`: exposições, com o catálogo em PDF indicado pelo campo `catalogo`.
 - `content/sobre.md`: a página Sobre.

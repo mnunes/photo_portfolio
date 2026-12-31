@@ -12,10 +12,10 @@ disableKinds = ["taxonomy", "term", "rss"]
 ignoreFiles = ["_modelo\\.md$"]
 
 [params]
-  # Fonte dos títulos: "garamond" (serifada) | "schibsted" | "inter" | "instrument" | "manrope" (sem serifa)
-  tipografia = "garamond"
-  # Fonte do texto (corpo, menu, legendas): "hanken" | "schibsted" | "instrument" | "figtree" | "manrope" | "inter"
-  tipografia_texto = "hanken"
+  # Fonte dos títulos: "spectral" | "garamond" (serifadas) | "schibsted" | "inter" | "instrument" | "manrope" (sem serifa)
+  tipografia = "spectral"
+  # Fonte do texto (corpo, menu, legendas): "spectral" | "hanken" | "schibsted" | "instrument" | "figtree" | "manrope" | "inter"
+  tipografia_texto = "spectral"
   description = "Fotografia de Marcus Nunes — paisagem, rua e ensaios em preto e branco."
   email = "marcus.nunes@gmail.com"
   website = "https://marcusnunes.me"

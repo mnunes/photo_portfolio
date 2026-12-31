@@ -4,23 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{- $title := cond .IsHome site.Title (printf "%s — %s" .Title site.Title) }}
-  <title>{{ $title }}</title>
+  <title>{{ lower $title }}</title>
   {{- $desc := or .Description .Params.subtitulo site.Params.description }}
   <meta name="description" content="{{ $desc | plainify }}">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#fcfcfd">
   <script>
-    /* Aplica o tema salvo antes de a página ser desenhada, para não piscar. */
+    /* Sem escolha salva, vale o tema do sistema (CSS). A escolha do botão é aplicada antes do desenho, para não piscar. */
     try {
-      if (localStorage.getItem('tema') === 'claro') {
-        document.documentElement.dataset.tema = 'claro';
-        document.querySelector('meta[name="theme-color"]').content = '#ffffff';
-      }
+      const salvo = localStorage.getItem('tema');
+      if (salvo === 'claro' || salvo === 'escuro') document.documentElement.dataset.tema = salvo;
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {{- /* Fonte dos títulos: params.tipografia = garamond | schibsted | inter | instrument | manrope */}}
   {{- $fontes := dict
+      "spectral"   (dict "url" "Spectral:ital,wght@0,400;0,600;1,400" "pilha" `"Spectral", Georgia, "Times New Roman", serif` "sans" false)
       "garamond"   (dict "url" "EB+Garamond:ital,wght@0,400;0,500;1,400" "pilha" `"EB Garamond", Garamond, "Times New Roman", serif` "sans" false)
       "schibsted"  (dict "url" "Schibsted+Grotesk:ital,wght@0,400;0,600;1,400" "pilha" `"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif` "sans" true)
       "inter"      (dict "url" "Inter:ital,wght@0,400;0,500;1,400" "pilha" `"Inter", "Helvetica Neue", Arial, sans-serif` "sans" true)
@@ -29,6 +28,7 @@
   {{- $fonte := index $fontes (site.Params.tipografia | default "garamond") | default (index $fontes "garamond") }}
   {{- /* Fonte do texto: params.tipografia_texto = hanken | schibsted | instrument | figtree | manrope | inter */}}
   {{- $textos := dict
+      "spectral"   (dict "url" "Spectral:ital,wght@0,400;0,600;1,400" "pilha" `"Spectral", Georgia, "Times New Roman", serif`)
       "hanken"     (dict "url" "Hanken+Grotesk:ital,wght@0,400;0,500;1,400" "pilha" `"Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
       "schibsted"  (dict "url" "Schibsted+Grotesk:ital,wght@0,400;0,600;1,400" "pilha" `"Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
       "instrument" (dict "url" "Instrument+Sans:ital,wght@0,400;0,500;1,400" "pilha" `"Instrument Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
@@ -36,7 +36,7 @@
       "manrope"    (dict "url" "Manrope:wght@400;500" "pilha" `"Manrope", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`)
       "inter"      (dict "url" "Inter:ital,wght@0,400;0,500;1,400" "pilha" `"Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`) }}
   {{- $texto := index $textos (site.Params.tipografia_texto | default "hanken") | default (index $textos "hanken") }}
-  {{- $familias := slice (printf "family=%s" $fonte.url) }}
+  {{- $familias := slice (printf "family=%s" $fonte.url) "family=Roboto+Condensed:wght@300" }}
   {{- if ne $texto.url $fonte.url }}{{ $familias = $familias | append (printf "family=%s" $texto.url) }}{{ end }}
   {{- $fontesURL := printf "https://fonts.googleapis.com/css2?%s&display=swap" (delimit $familias "&") }}
   <link rel="stylesheet" href="{{ $fontesURL | safeURL }}">
@@ -82,19 +82,26 @@
     (() => {
       const raiz = document.documentElement;
       const botao = document.querySelector('.tema');
-      const rotular = () => {
-        const texto = raiz.dataset.tema === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
+      const sistema = matchMedia('(prefers-color-scheme: dark)');
+      const doSistema = () => sistema.matches ? 'escuro' : 'claro';
+      const atual = () => raiz.dataset.tema || doSistema();
+      const atualizar = () => {
+        const texto = atual() === 'claro' ? 'Mudar para o tema escuro' : 'Mudar para o tema claro';
         botao.setAttribute('aria-label', texto);
         botao.title = texto;
+        document.querySelector('meta[name="theme-color"]').content = atual() === 'claro' ? '#fcfcfd' : '#191b1f';
       };
       botao.addEventListener('click', () => {
-        const claro = raiz.dataset.tema !== 'claro';
-        if (claro) raiz.dataset.tema = 'claro'; else delete raiz.dataset.tema;
-        document.querySelector('meta[name="theme-color"]').content = claro ? '#ffffff' : '#111111';
-        try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch (e) {}
-        rotular();
+        const novo = atual() === 'claro' ? 'escuro' : 'claro';
+        /* Voltar ao tema do sistema apaga a escolha, e o site volta a acompanhá-lo. */
+        if (novo === doSistema()) delete raiz.dataset.tema; else raiz.dataset.tema = novo;
+        try {
+          if (raiz.dataset.tema) localStorage.setItem('tema', novo); else localStorage.removeItem('tema');
+        } catch (e) {}
+        atualizar();
       });
-      rotular();
+      sistema.addEventListener('change', atualizar);
+      atualizar();
       botao.hidden = false;
     })();
   </script>

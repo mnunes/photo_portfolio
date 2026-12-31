@@ -1,7 +1,8 @@
 ---
 title: Noturnos
 subtitulo: Céu noturno, 2020–2025
-weight: 7
+grupo: temas
+weight: 3
 fotos:
   - paisagem/galinhos/01.jpg
   - paisagem/currais_novos/01.jpg

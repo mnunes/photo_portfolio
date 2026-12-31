@@ -1,0 +1,47 @@
+{{- /* Índice de projetos: uma foto de amostra ao lado de duas listas, "lugares" e "temas" (params.grupo). Recebe dict: paginas, texto. */ -}}
+<div class="indice">
+  <div class="amostra">
+    <div class="quadro" aria-hidden="true">
+      {{- range $i, $p := .paginas }}
+      {{- with partial "capa.html" $p }}
+      <span data-projeto="{{ $p.RelPermalink }}"{{ if eq $i 0 }} class="ativa"{{ end }}>
+        {{- partial "img.html" (dict "img" . "recorte" "3x2" "larguras" (slice 480 800 1200) "alt" "" "eager" (eq $i 0) "sizes" "390px") -}}
+      </span>
+      {{- end }}
+      {{- end }}
+    </div>
+    {{ with .texto }}<div class="apresentacao">{{ . }}</div>{{ end }}
+  </div>
+
+  {{- $paginas := .paginas }}
+  {{- range $grupo := slice "lugares" "temas" }}
+  {{- $lista := slice }}
+  {{- range $paginas }}{{ if eq (.Params.grupo | default "temas") $grupo }}{{ $lista = $lista | append . }}{{ end }}{{ end }}
+  {{- with $lista }}
+  <section class="lista {{ $grupo }}">
+    <h2>— {{ $grupo }}</h2>
+    <ul>
+      {{- range . }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          {{- with partial "capa.html" . }}{{ partial "img.html" (dict "img" . "recorte" "3x2" "larguras" (slice 240 480) "alt" "" "class" "mini" "sizes" "96px") }}{{ end }}
+          <span class="nome">{{ .Title }}</span>
+          {{- with findRE `\d{4}` (.Params.subtitulo | default "") }} <span class="meta">’{{ substr (index . 0) 2 }}{{ if gt (len .) 1 }}–’{{ substr (index (last 1 .) 0) 2 }}{{ end }}</span>{{ end }}
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{- end }}
+</div>
+<script>
+  (() => {
+    const amostras = document.querySelectorAll('.quadro [data-projeto]');
+    document.querySelectorAll('.lista a').forEach((link) => {
+      const mostrar = () => amostras.forEach((a) => a.classList.toggle('ativa', a.dataset.projeto === link.getAttribute('href')));
+      link.addEventListener('mouseenter', mostrar);
+      link.addEventListener('focus', mostrar);
+    });
+  })();
+</script>

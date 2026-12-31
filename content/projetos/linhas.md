@@ -1,7 +1,8 @@
 ---
 title: Linhas
 subtitulo: Arquitetura, 2018–2025
-weight: 5
+grupo: temas
+weight: 6
 fotos:
   - street/natal_2023/03.jpg
   - paisagem/natal/02.jpg
