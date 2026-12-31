@@ -20,4 +20,4 @@ fotos:
   - paisagem/agrigento/05.jpg
 ---
 
-Templos gregos de Agrigento, a neblina no Etna e as ruas de Palermo, Catania e Siracusa.
+Templos gregos, a neblina no Etna e as ruas de Palermo, Catania e Siracusa.

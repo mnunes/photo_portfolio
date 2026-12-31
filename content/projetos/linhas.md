@@ -23,4 +23,4 @@ fotos:
   - street/barcelona/05.jpg
 ---
 
-Um convite para ver o mundo reduzido a formas: corredores, escadas, arcos e planos de cor. A arquitetura reduzida à geometria.
+O mundo reduzido a formas geométricas.

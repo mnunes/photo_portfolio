@@ -20,4 +20,4 @@ fotos:
   - street/ushuaia/07.jpg
 ---
 
-Geleiras, o Canal de Beagle e a cidade mais austral do mundo, entre barcos encalhados e casas de madeira.
+Geleiras, barcos encalhados, casas de madeira e outras paisagens da cidade mais austral do mundo.

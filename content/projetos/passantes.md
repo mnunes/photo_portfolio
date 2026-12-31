@@ -2,7 +2,7 @@
 title: Passantes
 subtitulo: Cidades, 2009–2025
 grupo: temas
-weight: 9
+weight: 7
 fotos:
   - street/mendoza/02.jpg
   - street/mendoza/03.jpg
@@ -20,4 +20,4 @@ fotos:
   - street/mendoza/05.jpg
 ---
 
-Gente de passagem pelas cidades: um estudo sobre a relação das pessoas com as ruas, em cenas como um homem diante de um muro de tijolos, um ciclista borrado pelo movimento e a fumaça de uma banca de comida à noite.
+Gente de passagem pelas cidades. Um estudo sobre a relação das pessoas com as ruas.

@@ -22,4 +22,4 @@ fotos:
   - paisagem/natal/08.jpg
 ---
 
-O mar do Nordeste em longas exposições, faróis, arrecifes e o fim de tarde sobre o Potengi.
+O mar do Nordeste em registros bucólicos.

@@ -14,4 +14,4 @@ fotos:
   - paisagem/mendoza/06.jpg
 ---
 
-A luz rasante sobre os Andes, as construções isoladas ao pé da montanha e o céu noturno da pré-cordilheira mendocina. Registros que fiz em 2025, quando morei em Mendoza, Argentina. Parte destas imagens foi exibida na Mostra Fotográfica de Mendoza, em 2025.
+Cotidiano Andino. Registros que fiz em 2025, durante o ano em que morei em Mendoza, Argentina.
