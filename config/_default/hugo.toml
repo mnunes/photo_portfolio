@@ -1,7 +1,7 @@
 baseURL = "https://fotografia.marcusnunes.me/"
 title = "Marcus Nunes"
 theme = "minimo"
-copyright = "© Marcus Nunes"
+copyright = "Marcus Nunes"
 defaultContentLanguage = "pt"
 locale = "pt-BR"
 timeZone = "America/Fortaleza"
@@ -12,6 +12,8 @@ disableKinds = ["taxonomy", "term", "rss"]
 ignoreFiles = ["_modelo\\.md$"]
 
 [params]
+  # Ano em que o site entrou no ar; o rodapé mostra "© ano_inicial–ano_atual".
+  ano_inicial = 2025
   # Fonte dos títulos: "spectral" | "garamond" (serifadas) | "schibsted" | "inter" | "instrument" | "manrope" (sem serifa)
   tipografia = "spectral"
   # Fonte do texto (corpo, menu, legendas): "spectral" | "hanken" | "schibsted" | "instrument" | "figtree" | "manrope" | "inter"

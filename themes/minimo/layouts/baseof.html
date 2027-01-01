@@ -111,7 +111,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>{{ site.Copyright }}, {{ now.Year }}</span>
+    <span>© {{ with site.Params.ano_inicial }}{{ if lt (int .) now.Year }}{{ . }}–{{ end }}{{ end }}{{ now.Year }} {{ site.Copyright }}</span>
     {{- with site.Params.website }}<a href="{{ . }}">marcusnunes.me</a>{{ end }}
   </footer>
 </body>
